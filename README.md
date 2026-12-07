@@ -43,7 +43,7 @@ The database is automatically created when the backend starts.
 1. Install Python 3.
 2. Open the project folder in VS Code.
 3. Activate the virtual environment:
-
+   python3 -m venv .venv
    source .venv/bin/activate
 
 4. Install dependencies:
