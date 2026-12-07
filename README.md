@@ -1,61 +1,99 @@
 # Schrott's Outdoor Services
 
-## Project Description
+## Project Overview
 
-This project is a website developed for Schrott's Outdoor Services, LLC, a landscaping and outdoor services business serving the Pittsburgh area.
+This project is based on the Schrott's Outdoor Services website.
 
-The website allows customers to:
-- View company information.
-- Browse available services.
-- Read customer reviews.
-- Submit quote requests through a contact form.
+The project includes the original business website and a separate REST API developed for a Software Engineering final project.
 
-The website is available at https://www.schrotts.com.
+The REST API manages customer service quotes and demonstrates the main operations used in RESTful web services.
 
 ## Technologies Used
 
-### Frontend
+- Python
+- Flask
+- SQLite
 - HTML
 - CSS
 - JavaScript
+- Docker
+- Pytest
 
-### Backend
-- AWS API Gateway
-- AWS Lambda
-- Amazon DynamoDB
-- Amazon SES
+## REST API Features
+
+The backend supports the following operations:
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | /quotes | Retrieve all quotes |
+| GET | /quotes/{id} | Retrieve a specific quote |
+| POST | /quotes | Create a quote |
+| PUT | /quotes/{id} | Replace a quote |
+| PATCH | /quotes/{id} | Partially update a quote |
+| DELETE | /quotes/{id} | Delete a quote |
+
+## Database
+
+The REST API uses SQLite to store quote information.
+
+The database is automatically created when the backend starts.
+
+## Running the Backend Locally
+
+1. Install Python 3.
+2. Open the project folder in VS Code.
+3. Activate the virtual environment:
+
+   source .venv/bin/activate
+
+4. Install dependencies:
+
+   python3 -m pip install -r backend/requirements.txt
+
+5. Start the API:
+
+   python3 backend/lambda_function.py
+
+6. Open the API at:
+
+   http://127.0.0.1:5000
+
+## Running with Docker
+
+Make sure Docker Desktop is running.
+
+From the main project folder, execute:
+
+docker compose up --build
+
+The API will be available at:
+
+http://127.0.0.1:5001
+
+## Automated Testing
+
+The project includes automated tests using Pytest.
+
+Run the tests with:
+
+python3 -m pytest backend/test_routes.py -v
+
+The tests verify quote creation, retrieval, updating, and deletion.
 
 ## Project Structure
 
-The project is organized into separate files and folders for the website's pages, styling, and JavaScript functionality.
+- backend/ - REST API source code and tests
+- css/ - Website stylesheets
+- js/ - Website JavaScript
+- index.html - Main website page
+- services.html - Services page
+- reviews.html - Customer reviews
+- contact.html - Contact page
+- Dockerfile - Docker image configuration
+- compose.yaml - Docker Compose configuration
 
-## How to Run the Website
+## Important Note
 
-1. Download or clone this GitHub repository.
-2. Open the project folder in Visual Studio Code.
-3. Open `index.html` using a local development server, such as the Live Server extension.
-4. The website will open in your browser.
+The REST API created for this final project runs separately from the original AWS backend.
 
-## Backend Information
-
-The backend uses AWS services to process customer quote requests.
-
-When a customer submits the contact form, JavaScript sends a request to AWS API Gateway. API Gateway forwards the request to an AWS Lambda function, which processes the information and stores the quote in Amazon DynamoDB.
-
-Amazon SES is used to send email notifications about new quote submissions.
-
-## API Information
-
-The backend currently supports customer quote submissions through an HTTP POST request.
-
-Additional API operations and testing documentation will be included as the backend is expanded.
-
-## Testing
-
-The website can be opened in a browser and tested by navigating through its pages and submitting a test quote request.
-
-The backend can be tested using Postman.
-
-## Live Website
-
-https://www.schrotts.com
+No changes to the live AWS backend or production website are required to run the local project.

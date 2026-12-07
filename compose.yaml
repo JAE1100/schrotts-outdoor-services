@@ -1,0 +1,9 @@
+services:
+  api:
+    build: .
+    ports:
+      - "5001:5000"
+    volumes:
+      - ./backend-data:/app/data
+    environment:
+      - DATABASE=/app/data/quotes.db

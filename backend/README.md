@@ -70,6 +70,28 @@ Run it with:
 
 python3 backend/test_api.py
 
+## Running with Docker
+
+Docker Desktop must be installed and running.
+
+From the main project folder, run:
+
+docker compose up --build
+
+The API will be available at:
+
+http://127.0.0.1:5001
+
+To stop the Docker container, press CTRL + C.
+
+To run the project in the background:
+
+docker compose up -d
+
+To stop the background container:
+
+docker compose down
+
 ## Project Safety
 
 This is a separate local school project. It does not modify or connect to the live AWS website backend.

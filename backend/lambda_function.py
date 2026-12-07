@@ -1,11 +1,12 @@
 from flask import Flask, request, jsonify
 import sqlite3
+import os
 import uuid
 from datetime import datetime, timezone
 
 app = Flask(__name__)
 
-DATABASE = "quotes.db"
+DATABASE = os.getenv("DATABASE", "quotes.db")
 
 
 def connect_db():
@@ -211,4 +212,4 @@ def delete_quote(quote_id):
 
 if __name__ == "__main__":
     create_table()
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port=5000, debug=True)
