@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff Login | Schrott's Outdoor Services</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" type="image/png" href="../favicon.png">
+</head>
+<body>
+
+<header>
+  <div class="container navbar">
+    <a href="../index.html" class="logo">
+      <img src="../logo.png" alt="Schrott's Outdoor Services logo" class="logo-image">
+      <span>Schrott's<small>ADMINISTRATIVE PORTAL</small></span>
+    </a>
+  </div>
+</header>
+
+<main class="section section-light">
+  <div class="container" style="max-width:500px">
+    <div class="form-card">
+      <div class="eyebrow" style="color:var(--green)">Staff Access</div>
+      <h1>Administrative Login</h1>
+      <p class="muted">
+        Sign in using your authorized Schrott's staff account.
+      </p>
+
+      <button id="loginButton" class="button" type="button">
+        Sign in
+      </button>
+
+      <p id="loginError" class="muted" role="alert"></p>
+
+      <p>
+        <a href="../index.html" class="button">Return to Website</a>
+      </p>
+    </div>
+  </div>
+</main>
+
+<script>
+const COGNITO_DOMAIN =
+  "https://us-east-1hcvlmd6gs.auth.us-east-1.amazoncognito.com";
+
+const CLIENT_ID = "2k3t1dtb1fj2b59rnttb7e4hab";
+
+const REDIRECT_URI =
+  "https://d1v7l4nuv6pi6l.cloudfront.net/dashboard/index.html";
+
+document.getElementById("loginButton").addEventListener("click", async () => {
+  const button = document.getElementById("loginButton");
+  const error = document.getElementById("loginError");
+
+  button.disabled = true;
+  error.textContent = "";
+
+  try {
+    const randomBytes = crypto.getRandomValues(new Uint8Array(32));
+
+    const verifier = Array.from(randomBytes)
+      .map(byte => byte.toString(16).padStart(2, "0"))
+      .join("");
+
+    const digest = await crypto.subtle.digest(
+      "SHA-256",
+      new TextEncoder().encode(verifier)
+    );
+
+    const challenge = btoa(
+      String.fromCharCode(...new Uint8Array(digest))
+    )
+      .replace(/\+/g, "-")
+      .replace(/\//g, "_")
+      .replace(/=+$/, "");
+
+    const stateBytes = crypto.getRandomValues(new Uint8Array(16));
+    const state = Array.from(stateBytes)
+      .map(byte => byte.toString(16).padStart(2, "0"))
+      .join("");
+
+    sessionStorage.setItem("cognito_pkce_verifier", verifier);
+    sessionStorage.setItem("cognito_oauth_state", state);
+
+    const params = new URLSearchParams({
+      client_id: CLIENT_ID,
+      response_type: "code",
+      scope: "openid",
+      redirect_uri: REDIRECT_URI,
+      code_challenge_method: "S256",
+      code_challenge: challenge,
+      state: state
+    });
+
+    window.location.href =
+      `${COGNITO_DOMAIN}/oauth2/authorize?${params.toString()}`;
+
+  } catch (err) {
+    error.textContent = "Unable to start login. Please try again.";
+    button.disabled = false;
+  }
+});
+</script>
+
+</body>
+</html>
